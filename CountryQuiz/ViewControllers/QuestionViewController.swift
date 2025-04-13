@@ -76,6 +76,8 @@ final class QuestionViewController: UIViewController {
 
 extension QuestionViewController {
     private func updateUI() {
+      
+        
         for stackView in [firstFlagStackView, secondFlagStackView, thirdFlagStackView, forthFlagStackView, fifthFlagStackView, sixthFlagStackView, seventhFlagStackView, eighthFlagStackView, ninthFlagStackView, tenthFlagStackView] {
             stackView?.isHidden = true
         }
@@ -83,8 +85,6 @@ extension QuestionViewController {
         for button in [firstFlagButtons, secondFlagButtons, thirdFlagButtons, forthFlagButtons, fifthFlagButtons, sixthFlagButtons, seventhFlagButtons, eighthFlagButtons, ninthFlagButtons, tenthFlagButtons] {
             setupButtons(with: button ?? [])
         }
-        showCurrentButtons()
-        
         let currentQuestion = questions[indexFlagButton]
         flagImageView.image = UIImage(named: currentQuestion.title)
         
@@ -92,6 +92,7 @@ extension QuestionViewController {
         progressView.setProgress(totalProgress, animated: true)
         
         title = "Вопрос № \(indexFlagButton + 1) из \(questions.count)"
+        showCurrentButtons()
     }
     
     private func setupButtons(with buttons: [UIButton]) {
@@ -137,10 +138,11 @@ extension QuestionViewController {
     
     private func nextQuestion() {
         indexFlagButton += 1
-        
         if indexFlagButton < questions.count {
             updateUI()
+            
             return
+            
         }
         performSegue(withIdentifier: "showResult", sender: nil)
     }

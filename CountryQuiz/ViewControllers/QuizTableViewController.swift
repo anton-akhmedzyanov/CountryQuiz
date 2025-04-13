@@ -33,7 +33,15 @@ final class QuizTableViewController: UITableViewController {
     }
     
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        <#code#>
+        tableView.deselectRow(at: indexPath, animated: true)
+        switch indexPath.row {
+        case 0:
+            performSegue(withIdentifier: "flagSegue", sender: nil)
+        case 1:
+            performSegue(withIdentifier: "cinemaSegue", sender: nil)
+        default:
+            break
+        }
     }
     
     @IBAction func unwindSegue(_ segue : UIStoryboardSegue) {
