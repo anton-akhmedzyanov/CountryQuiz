@@ -57,6 +57,7 @@ final class CinemaViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         update()
+        
     }
     
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
@@ -144,13 +145,45 @@ final class CinemaViewController: UIViewController {
         }
     }
     
+    private func showCurrentAnswer() {
+        switch indexNumberButton {
+        case 0:
+            firstButtons[1].backgroundColor = .systemGreen
+        case 1:
+            secondButtons[0].backgroundColor = .systemGreen
+        case 2:
+            thirdButtons[3].backgroundColor = .systemGreen
+        case 3:
+            forthButtons[2].backgroundColor = .systemGreen
+        case 4:
+            fifthButtons[1].backgroundColor = .systemGreen
+        case 5:
+            sixthButtons[0].backgroundColor = .systemGreen
+        case 6:
+            seventhButtons[3].backgroundColor = .systemGreen
+        case 7:
+            eighthButtons[0].backgroundColor = .systemGreen
+        case 8:
+            ninthButtons[1].backgroundColor = .systemGreen
+        default:
+            tenthButtons[3].backgroundColor = .systemGreen
+        }
+    }
+    
+    
     // MARK: - IBActions
     
     @IBAction func pressedButton(_ sender: UIButton) {
         let answer = currentFilmsAnswers[sender.tag]
+        sender.backgroundColor = answer.isCorrect ? .systemGreen : .systemRed
         if answer.isCorrect {
             selectedFilms.append(answer)
+        } else {
+            showCurrentAnswer()
         }
-        nextQuestion()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+            self.nextQuestion() }
+        }
     }
-}
+
+
